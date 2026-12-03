@@ -1,0 +1,57 @@
+-- ============================================================================
+-- Week 8 Assignment: MySQL Database Backup and Restore
+-- Note: mysqldump is a command-line utility executed in the system terminal
+-- (Command Prompt, PowerShell, or Bash), not inside the MySQL SQL shell.
+-- ============================================================================
+
+
+-- ============================================================================
+-- Question 1: Creating a Complete Database Backup
+-- ============================================================================
+-- Command:
+-- mysqldump -u root -p sales > sales_backup.sql
+--
+-- Explanation of the Command:
+-- - mysqldump: Invokes the MySQL logical backup command-line utility.
+-- - -u root: Connects to the MySQL server using the 'root' username.
+-- - -p: Prompts interactively for the root user's password (keeps the password
+--       out of shell history and process lists).
+-- - sales: Specifies the single target database to export (both schema/DDL and
+--          data/DML statements).
+-- - > sales_backup.sql: Redirects the standard output into a SQL dump file named
+--                       sales_backup.sql.
+--
+-- Why Regular Database Backups Are Important:
+-- 1. Disaster Recovery: Protects against hardware failure, accidental table
+--    drops, corrupted files, or ransomware attacks.
+-- 2. Safe Change Management: Provides a reliable rollback point before running
+--    schema migrations, bulk updates, or software upgrades.
+-- 3. Data Integrity & Continuity: Minimizes downtime and prevents permanent
+--    business data loss.
+
+
+-- ============================================================================
+-- Question 2: Backing Up All Databases
+-- ============================================================================
+-- Command:
+-- mysqldump -u root -p --all-databases > all_databases_backup.sql
+--
+-- Explanation of the Command:
+-- - mysqldump: Invokes the MySQL backup utility.
+-- - -u root: Authenticates as the 'root' administrative user.
+-- - -p: Prompts for the MySQL root password before starting the export.
+-- - --all-databases: Exports every database hosted on the MySQL server,
+--                    including user-created databases (such as sales) and
+--                    system schemas (such as the mysql privilege database),
+--                    and includes CREATE DATABASE and USE statements.
+-- - > all_databases_backup.sql: Saves the complete server-wide dump into
+--                               all_databases_backup.sql.
+--
+-- Why Backing Up All Databases Is Important Before Server Migration:
+-- 1. Complete Environment Preservation: Captures all application databases,
+--    stored procedures, triggers, and views together so no dependencies are
+--    left behind.
+-- 2. User Accounts & Privileges: Includes the 'mysql' system database, preserving
+--    user accounts, passwords, and access permissions on the new server.
+-- 3. Zero-Data-Loss Rollback: Guarantees a full snapshot of the entire server
+--    state in case the migration encounters compatibility or network issues.
